@@ -73,7 +73,7 @@ function where(y) {
   const a = acts[i], t1 = i < acts.length - 1 ? tops[i + 1] : end, p = clamp((y - tops[i]) / Math.max(1, t1 - tops[i])); if (!a.hit) return a.from + (a.to - a.from) * p;
   const k = .2, [h0, h1] = a.hit; return p < k ? a.from + (h0 - a.from) * p / k : h1 + (a.to - h1) * (p - k) / (1 - k);
 }
-let last = performance.now(), v = 0;
+let last = performance.now(), v = 0, lag = 0;
 function tick(t) {
   requestAnimationFrame(tick); const dt = Math.min(.05, (t - last) / 1000); last = t; const y = scrollY;
   let i = 0; while (i < acts.length - 1 && y >= tops[i + 1] - vh * .3) i++;
@@ -84,7 +84,9 @@ function tick(t) {
   // догоняем прокрутку плавно: скорость растёт постепенно и ограничена, поэтому фильм не перескакивает
   let sp = Math.min(far * 6.5, Math.max(120, far * 1.5)); const z = d > 0 && auto.find(q => cur >= q[0] - 7 && cur < q[1] - 1 && goal > q[0]); if (z && far < 60) sp = 34;
   v += (sp * Math.sign(d) - v) * (1 - Math.exp(-dt * 14)); let step = v * dt; if (Math.abs(step) > far || step * d < 0) step = step * d < 0 ? 0 : d; cur += step; if (Math.abs(goal - cur) < .02) { cur = goal; v = 0; }
-  const n = clamp(Math.round(cur * K), 0, N - 1); reel.want(n, Math.sign(d));
+  let n = clamp(Math.round(cur * K), 0, N - 1); lag += ((seen < 0 ? 0 : Math.abs(seen - n)) - lag) * .1;
+  if (lag > 5 && Math.abs(v) * K > 100) n = Math.min(N - 1 - (N - 1) % G, Math.round(n / G) * G);   // слабый телефон: на быстром ходу берём только опорные кадры
+  reel.want(n, Math.sign(d));
   if (n !== seen) { let e = reel.get(n), m = n; if (!e) { const b = reel.close(n); if (b && (seen < 0 || Math.abs(b.i - n) < Math.abs(seen - n))) { e = b.e; m = b.i; } } if (e && m !== seen) { const k = cv.width / W; g.drawImage(e, box.x * k, box.y * k, box.w * k, box.h * k); seen = m; } }
   labels(seen < 0 ? cur : seen / K);
   for (const a of acts) if (a.hit) { const on = cur >= a.hit[0] + 8; if (on !== a.on) { if (on && a.on === false && cur - was < 4) cv.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.022) translateY(-5px)', offset: .18 }, { transform: 'scale(1.004) translateY(2px)', offset: .5 }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' }); a.on = on; a.el.classList.toggle('done', on); } }
