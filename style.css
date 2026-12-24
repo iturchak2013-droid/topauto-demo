@@ -100,3 +100,12 @@ footer{padding-top:36px;padding-bottom:44px;display:grid;grid-template-columns:1
 .calm .act{height:120vh}.calm .hold{opacity:1;transform:none}
 .calm .ride{height:auto}.calm .ride-pin{position:static;height:auto;padding:110px 0}.calm .ride-row{width:auto;overflow-x:auto;padding-bottom:16px}
 .calm *{transition:none!important}
+/* телефон: видео вместо кадров */
+.vid .stage{background-image:url(frames/p/0000.webp);background-position:50% 30%}
+.vid .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.vid .act{height:150vh;height:150svh}.vid #razbor{height:190svh}
+.vid .hold{opacity:0;visibility:hidden;transform:translate3d(0,22px,0);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+.vid .hold.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.vid .ride{height:auto}.vid .ride-pin{position:static;height:auto;padding:96px 0 72px}
+.vid .ride-row{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding-bottom:16px;will-change:auto;scrollbar-width:none}
+.vid .ride-row::-webkit-scrollbar{display:none}.vid .ride-row li{scroll-snap-align:start}

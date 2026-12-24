@@ -14,7 +14,11 @@
 (() => {
   const less = matchMedia('(prefers-reduced-motion: reduce)').matches; let on = false;
   try { on = localStorage.getItem('motion') === 'on'; } catch {}
-  document.documentElement.classList.toggle('calm', less && !on);
+  const calm = less && !on, tall = matchMedia('(max-aspect-ratio: 8/10)');
+  document.documentElement.classList.toggle('calm', calm);
+  // на телефоне вместо кадров идёт одно видео
+  document.documentElement.classList.toggle('vid', !calm && tall.matches && !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640020"'));
+  if (!calm) tall.addEventListener('change', () => location.reload());
   addEventListener('DOMContentLoaded', () => {
     const b = document.querySelector('.motion'); if (!less) return;
     b.hidden = false; b.textContent = on ? 'Выключить анимацию' : 'Включить анимацию';
@@ -40,7 +44,7 @@
 <div class="film" id="film">
   <div class="stage" aria-hidden="true"><canvas id="screen"></canvas><div class="shade"></div><div class="tags" id="tags"></div></div>
 
-  <section id="hero" class="act" style="--len:190" data-from="0" data-key="0"><div class="hold">
+  <section id="hero" class="act" style="--len:190" data-from="0" data-key="0"><div class="hold on">
     <h1>Разберём.<br>Починим.<br>Соберём.</h1>
     <p class="lead">Автосервис в Мурманске. Листайте вниз: покажем ремонт изнутри.</p>
     <p class="row"><a class="btn" href="#zapis">Записаться на ремонт</a><button class="motion" type="button" hidden>Включить анимацию</button></p>
@@ -174,5 +178,7 @@
 </main>
 <script src="frames.js"></script>
 <script src="app.js"></script>
+<script src="phone.js"></script>
+<script src="common.js"></script>
 </body>
 </html>
