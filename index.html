@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пример сайта для автосервиса «ТопАвто», Мурманск</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Ремонт ходовой и двигателя, развал-схождение, диагностика и антикор в Мурманске. Запись по телефону +7 (8152) 20-17-77.">
+<meta name="theme-color" content="#0d0e0f">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// если в системе выключены анимации, сайт начинает без движения, но его можно включить кнопкой
+(() => {
+  const less = matchMedia('(prefers-reduced-motion: reduce)').matches; let on = false;
+  try { on = localStorage.getItem('motion') === 'on'; } catch {}
+  document.documentElement.classList.toggle('calm', less && !on);
+  addEventListener('DOMContentLoaded', () => {
+    const b = document.querySelector('.motion'); if (!less) return;
+    b.hidden = false; b.textContent = on ? 'Выключить анимацию' : 'Включить анимацию';
+    b.onclick = () => { try { localStorage.setItem('motion', on ? 'off' : 'on'); } catch {} scrollTo(0, 0); location.reload(); };
+  });
+})();
+</script>
+<meta property="og:title" content="Пример сайта для автосервиса «ТопАвто»">
+<meta property="og:description" content="Листайте вниз: машина разбирается, ржавые детали меняются на новые.">
+<meta property="og:image" content="https://iturchak2013-droid.github.io/topauto-demo/img/preview.jpg">
+<meta property="og:url" content="https://iturchak2013-droid.github.io/topauto-demo/">
+<meta property="og:type" content="website">
+</head>
+<body>
+<a class="skip" href="#poryadok">Пропустить показ ремонта</a>
+<header class="top">
+  <a class="brand" href="#hero">ТопАвто</a>
+  <nav aria-label="Основное меню"><a href="#tormoza">Ремонт изнутри</a><a href="#poryadok">Как работаем</a><a href="#uslugi">Услуги</a><a href="#adres">Адрес</a></nav>
+  <a class="btn small" href="tel:+78152201777"><span class="wide">+7 (8152) 20-17-77</span><span class="slim">Позвонить</span></a>
+</header>
+
+<main>
+<div class="film" id="film">
+  <div class="stage" aria-hidden="true"><canvas id="screen"></canvas><div class="shade"></div><div class="tags" id="tags"></div></div>
+
+  <section id="hero" class="act" style="--len:190" data-from="0" data-key="0"><div class="hold">
+    <h1>Разберём.<br>Починим.<br>Соберём.</h1>
+    <p class="lead">Автосервис в Мурманске. Листайте вниз: покажем ремонт изнутри.</p>
+    <p class="row"><a class="btn" href="#zapis">Записаться на ремонт</a><button class="motion" type="button" hidden>Включить анимацию</button></p>
+  </div></section>
+
+  <section id="osmotr" class="act" style="--len:200" data-from="60" data-key="100"><div class="hold">
+    <h2>Сначала поднимаем и смотрим</h2>
+    <p>Осмотр на подъёмнике и компьютерная диагностика показывают, что пора чинить, а что ещё послужит.</p>
+  </div></section>
+
+  <section id="razbor" class="act" style="--len:430" data-from="106" data-to="248" data-key="232"><div class="hold">
+    <h2>Вот что скрыто под кузовом</h2>
+    <p>Снаружи машина блестит, а внутри детали ржавеют и изнашиваются. Листайте: заменим их одну за другой.</p>
+  </div></section>
+
+  <section id="tormoza" class="act part" style="--len:215" data-from="277" data-to="314" data-hit="282,312" data-key="312"><div class="hold">
+    <h2>Тормоза</h2>
+    <p>Колодки с двух сторон сжимают диск, и машина останавливается. Ржавый или стёртый диск бьёт в педаль, и тормозной путь растёт.</p>
+    <p class="state"><span class="was">Диск и колодки в ржавчине</span><span class="now">Новый диск, новые колодки</span></p>
+  </div></section>
+
+  <section id="stoyki" class="act part" style="--len:215" data-from="329" data-to="356" data-hit="334,350" data-key="356"><div class="hold">
+    <h2>Стойки</h2>
+    <p>Стойка держит кузов и гасит удары на ямах. Когда она потекла или пружина просела, машина стучит и раскачивается.</p>
+    <p class="state"><span class="was">Старая стойка проржавела</span><span class="now">Новая стойка держит дорогу</span></p>
+  </div></section>
+
+  <section id="radiator" class="act part" style="--len:215" data-from="379" data-to="406" data-hit="384,400" data-key="406"><div class="hold">
+    <h2>Радиатор</h2>
+    <p>Радиатор отводит от мотора лишнее тепло. Если он забит грязью или подтекает, двигатель перегревается.</p>
+    <p class="state"><span class="was">Соты забиты грязью</span><span class="now">Воздух снова проходит</span></p>
+  </div></section>
+
+  <section id="motor" class="act part" style="--len:215" data-from="430" data-to="456" data-hit="434,456" data-key="452"><div class="hold">
+    <h2>Двигатель</h2>
+    <p>Топливо сгорает в цилиндрах и толкает поршни, а те крутят коленвал. Изношенный мотор теряет тягу и ест масло. Шлифуем, растачиваем, гильзуем и опрессовываем.</p>
+    <p class="state"><span class="was">Внутри нагар и грязь</span><span class="now">Мотор чистый и собран заново</span></p>
+  </div></section>
+
+  <section id="vyhlop" class="act part" style="--len:215" data-from="486" data-to="512" data-hit="490,506" data-key="511"><div class="hold">
+    <h2>Выхлоп</h2>
+    <p>Трубы выводят горячие газы, а глушитель убирает шум. От соли на дорогах металл ржавеет насквозь, и машина ревёт.</p>
+    <p class="state"><span class="was">Труба проржавела</span><span class="now">Новая труба, снова тихо</span></p>
+  </div></section>
+
+  <section id="sborka" class="act" style="--len:270" data-from="538" data-key="570"><div class="hold">
+    <h2>Собираем обратно</h2>
+    <p>Каждая деталь возвращается на своё место.</p>
+  </div></section>
+
+  <section id="vydacha" class="act" style="--len:220" data-from="602" data-key="639"><div class="hold">
+    <h2>Готово, можно ехать</h2>
+    <p>На весь ремонт даём гарантию.</p>
+    <p class="row"><a class="btn" href="tel:+78152201777">Позвонить в сервис</a></p>
+  </div></section>
+</div>
+
+<div class="after">
+<section id="poryadok" class="ride"><div class="ride-pin">
+  <h2>Как проходит ремонт</h2>
+  <ol class="ride-row" tabindex="0" aria-label="Порядок ремонта">
+    <li><img src="img/call.webp" alt="Жёлтая машина в боксе, вид сзади" loading="lazy" width="1200" height="900"><h3>Вы звоните или пишете</h3><p>Назовите марку, год и что беспокоит. Работаем по записи, поэтому сразу подберём время.</p></li>
+    <li><img src="img/under.webp" alt="Машина на подъёмнике, вид снизу" loading="lazy" width="1200" height="900"><h3>Осматриваем машину</h3><p>Поднимаем, проверяем ходовую и подключаем компьютер. Ищем причину поломки.</p></li>
+    <li><img src="img/bench.webp" alt="Верстак с инструментом и экраном диагностики" loading="lazy" width="1200" height="900"><h3>Обсуждаем работы и цену</h3><p>Показываем, что износилось. Вы решаете, что делать сейчас, а что подождёт.</p></li>
+    <li><img src="img/engine.webp" alt="Разобранный двигатель: блок, коленвал и поршни" loading="lazy" width="1200" height="900"><h3>Чиним</h3><p>Подбираем запчасти для иномарок и отечественных машин, меняем и настраиваем.</p></li>
+    <li><img src="img/done.webp" alt="Собранная машина с включёнными фарами" loading="lazy" width="1200" height="900"><h3>Отдаём с гарантией</h3><p>Гарантия действует на весь ремонт.</p></li>
+  </ol>
+</div></section>
+
+<section id="simptomy" class="wrap signs">
+  <h2>Что не так с машиной?</h2>
+  <div class="signs-in">
+    <div class="picks" role="group" aria-label="Признаки поломки">
+      <button type="button" aria-pressed="true" data-k="knock">Стучит на ямах</button>
+      <button type="button" aria-pressed="false" data-k="brake">Скрипит при торможении</button>
+      <button type="button" aria-pressed="false" data-k="pull">Уводит в сторону</button>
+      <button type="button" aria-pressed="false" data-k="smoke">Дымит или ест масло</button>
+      <button type="button" aria-pressed="false" data-k="diesel">Дизель плохо заводится</button>
+      <button type="button" aria-pressed="false" data-k="rust">Днище ржавеет</button>
+    </div>
+    <div class="answer" aria-live="polite"><div class="pic"><img id="aimg" src="img/strut.webp" alt="" width="1200" height="900"></div><h3 id="ahead">Проверим ходовую</h3><p id="atext">Чаще всего стучат стойки, втулки или шаровые опоры. На подъёмнике видно, какая деталь болтается.</p></div>
+  </div>
+</section>
+
+<section id="uslugi" class="serv"><div class="wrap">
+  <h2>Что делаем</h2>
+  <dl class="works">
+    <div><dt>Ходовая</dt><dd>Ремонт подвески, стоек и пневмоподвески</dd></div>
+    <div><dt>Двигатель</dt><dd>Шлифовка, расточка, гильзовка, опрессовка</dd></div>
+    <div><dt>Дизель</dt><dd>Ремонт топливной системы</dd></div>
+    <div><dt>Диагностика</dt><dd>Компьютерная проверка легковых машин</dd></div>
+    <div><dt>Развал-схождение</dt><dd>Чтобы машина ехала прямо и не стирала резину</dd></div>
+    <div><dt>Масло</dt><dd>Замена масла</dd></div>
+    <div><dt>Антикор</dt><dd>Обработка днища, от 30&nbsp;000&nbsp;₽</dd></div>
+    <div><dt>Запчасти</dt><dd>Для иномарок и отечественных машин</dd></div>
+  </dl>
+</div></section>
+
+<section class="warm"><img src="img/gate.webp" alt="Бокс автосервиса, за воротами зимние сумерки" loading="lazy" width="1920" height="1080"><div class="wrap">
+  <h2>Чините сами? Приезжайте в тёплый бокс</h2>
+  <p>Зимой на улице под машиной не полежишь. Сдаём бокс в аренду: спросите о свободном времени по телефону.</p>
+</div></section>
+
+<section class="rate"><div class="wrap">
+  <p class="big">4,9</p>
+  <div><h2>Так нас оценили в 2ГИС</h2>
+  <p>70 оценок и премия 2ГИС «Лучший автосервис 2025».</p>
+  <p><a class="text" href="https://2gis.ru/murmansk/firm/70000001039821154/tab/reviews" target="_blank" rel="noopener">Читать отзывы</a></p></div>
+</div></section>
+
+<section id="adres" class="wrap place">
+  <div><h2>Шевченко, 42в</h2><p class="lead">Мурманск, боксы 12–14</p>
+  <p><a class="text" href="https://2gis.ru/murmansk/firm/70000001039821154" target="_blank" rel="noopener">Открыть карту и маршрут</a></p></div>
+  <dl class="facts">
+    <div><dt>Когда приезжать</dt><dd>По предварительной записи. Часы работы уточните по телефону.</dd></div>
+    <div><dt>Как платить</dt><dd>Картой, наличными, переводом, по QR-коду или через банк. Можно платить частями.</dd></div>
+    <div><dt>Пока ждёте</dt><dd>В сервисе есть Wi-Fi.</dd></div>
+  </dl>
+</section>
+
+<section id="zapis" class="book"><div class="wrap">
+  <h2>Расскажите, что с&nbsp;машиной</h2>
+  <p class="lead">Назовите марку и что беспокоит. Договоримся о времени.</p>
+  <p class="row"><a class="btn dark" href="tel:+78152201777">+7 (8152) 20-17-77</a><a class="btn line" href="https://t.me/+79062874643" target="_blank" rel="noopener">Telegram</a><a class="btn line" href="https://vk.ru/top_auto_murmansk" target="_blank" rel="noopener">ВКонтакте</a></p>
+</div></section>
+<footer class="wrap">
+  <p>Пример сайта, подготовленный для «ТопАвто». Контакты и услуги взяты из карточки 2ГИС в декабре 2026 года. Порядок ремонта, признаки поломок, замена тормозов, радиатора и выхлопа описаны для примера: перед публикацией их проверит владелец. Бокс и машины нарисованы на компьютере.</p>
+  <p>3D-модели: <a href="https://sketchfab.com/3d-models/9231f2d5e71a43dd87603dc0b339d99d">Toyota GR Supra</a>, thelightning; <a href="https://sketchfab.com/3d-models/3de6b0aeedcc435597cd3d88a62fe8ee">Supercharged chevy LS</a>, csharp122705; <a href="https://sketchfab.com/3d-models/36c1f32d649c46df9f2f8b4d34cf32c7">Engine</a>, juang3d; <a href="https://sketchfab.com/3d-models/119c5e10733142b197aa53b86f6aeb04">Mercedes E Class W212</a>, better_peter. Лицензия <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a>, модели изменены. Обстановка: Poly Haven, CC0.</p>
+</footer>
+</div>
+</main>
+<script src="frames.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
